@@ -137,6 +137,20 @@ html[data-theme="dark"] {
   @include dark-theme;
 }
 
+html[data-theme="dark"][data-star-mode] {
+  /* Optional star-mode font preview: remove these overrides to revert. */
+  --font-sans: var(--font-mono);
+  --font-serif: var(--font-mono);
+  --font-heading: var(--font-mono);
+  --bg: #000;
+  --bg-deep: #000;
+  --surface: #000;
+  --surface-ink: #000;
+  --btn-face: #24242b;
+  --nav-glass: rgba(0, 0, 0, 0.55);
+  --nav-glass-solid: #000;
+}
+
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
     @include dark-theme;

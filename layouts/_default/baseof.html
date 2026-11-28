@@ -29,11 +29,19 @@
     {{ $themeJs := . | minify | fingerprint }}
     <script src="{{ $themeJs.RelPermalink }}" defer integrity="{{ $themeJs.Data.Integrity }}" crossorigin="anonymous"></script>
   {{ end }}
+  {{ with resources.Get "js/starfield.js" }}
+    {{ $starsJs := . | minify | fingerprint }}
+    <script src="{{ $starsJs.RelPermalink }}" defer integrity="{{ $starsJs.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ end }}
   {{ with resources.Get "js/nav.js" }}
     {{ $js := . | minify | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
   {{ end }}
   {{ if .IsHome }}
+    {{ with resources.Get "js/skills.js" }}
+      {{ $skillsJs := . | minify | fingerprint }}
+      <script src="{{ $skillsJs.RelPermalink }}" defer integrity="{{ $skillsJs.Data.Integrity }}" crossorigin="anonymous"></script>
+    {{ end }}
     {{ with resources.Get "js/contact.js" }}
       {{ $contactJs := . | minify | fingerprint }}
       <script src="{{ $contactJs.RelPermalink }}" defer integrity="{{ $contactJs.Data.Integrity }}" crossorigin="anonymous"></script>

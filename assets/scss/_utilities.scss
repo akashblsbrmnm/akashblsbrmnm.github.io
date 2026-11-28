@@ -66,9 +66,19 @@ a:hover .arrow,
   -webkit-mask-image: url("/icons/chat.svg");
 }
 
+.icon--menu {
+  mask-image: url("/icons/menu.svg");
+  -webkit-mask-image: url("/icons/menu.svg");
+}
+
 .icon--linkedin {
   mask-image: url("/icons/linkedin.svg");
   -webkit-mask-image: url("/icons/linkedin.svg");
+}
+
+.icon--linkedin-outline {
+  mask-image: url("/icons/linkedin-outline.svg");
+  -webkit-mask-image: url("/icons/linkedin-outline.svg");
 }
 
 .icon--geo-alt {

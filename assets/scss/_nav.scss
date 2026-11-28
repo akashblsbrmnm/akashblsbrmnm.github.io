@@ -153,6 +153,18 @@
   color: var(--accent-text);
 }
 
+.nav__theme:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Reveal the new theme outward from the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
 .nav__theme .icon {
   position: absolute;
   inset: 0;
@@ -210,6 +222,14 @@ html[data-theme="dark"] .nav__theme .icon--moon {
 
 .nav__theme--mobile {
   display: none;
+}
+
+.nav__stars { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: var(--nav-h); flex-shrink: 0; color: var(--text-2); }
+.nav__stars:hover, .nav__stars[aria-pressed="true"] { color: var(--accent-hover); }
+.nav__stars--mobile { display: none; }
+.starfield { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 65; }
+@media (max-width: 1099px) {
+  .nav__stars--mobile { display: inline-flex; }
 }
 
 .nav-drawer > a:not(.nav__contact) {
@@ -273,9 +293,8 @@ html[data-theme="dark"] .nav__theme .icon--moon {
   margin-inline: 0.35rem;
 }
 
-.nav__toggle svg {
-  width: 24px;
-  height: 24px;
+.nav__toggle .icon {
+  font-size: 24px;
 }
 
 .nav-overlay {
@@ -289,6 +308,11 @@ html[data-theme="dark"] .nav__theme .icon--moon {
 
 .nav-drawer {
   display: none;
+}
+
+@keyframes nav-expand {
+  from { opacity: 0; transform: translateY(-0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @mixin nav-drawer-open {
@@ -320,6 +344,7 @@ html[data-theme="dark"] .nav__theme .icon--moon {
     z-index: 50;
     background: var(--bg);
     box-sizing: border-box;
+    animation: nav-expand 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .nav-drawer > a {
@@ -368,20 +393,6 @@ html[data-theme="dark"] .nav__theme .icon--moon {
     overflow: hidden;
   }
 
-  body.nav-open .home-top,
-  body.nav-open .site-header:not(.site-header--home) {
-    position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 60;
-    width: 100%;
-  }
-
-  body.nav-open .home-shell,
-  body.nav-open:not(.is-home) #main {
-    padding-top: var(--nav-lock-height, var(--nav-h));
-  }
 }
 
 @media (max-width: 1099px) {

@@ -21,7 +21,7 @@ contact:
   title: Contact
   desc: "I'm always open to discussing system architecture challenges, open-source collaborations, and innovative networking projects. Feel free to drop a message!"
 about:
-  - "I'm a Senior Engineer passionate about embedded Linux, networking, and broadband technologies. Currently, I work on prplOS and prplMesh, developing Wi-Fi 7 features, Device Provisioning Protocol (DPP) onboarding, and next-generation connectivity solutions for carrier-grade broadband gateways."
+  - "I'm a Senior Engineer passionate about embedded Linux, networking, and broadband technologies. Currently, I work on prplOS and prplMesh, developing Wi-Fi 7 features and next-generation connectivity solutions for carrier-grade broadband gateways."
   - "My work focuses on building reliable, high-performance networking software in C/C++ on Linux, with an emphasis on system-level development and wireless technologies."
 experience:
   - role: Senior Engineer

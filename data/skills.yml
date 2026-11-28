@@ -15,58 +15,82 @@
   icon: mdi:bash
   accent: false
 - name: RDK-B
-  category: Systems / Embedded
+  category: Networking Stack
+  url: https://rdkcentral.com/what-is-rdk
   icon: mdi:chip
   accent: true
 - name: Embedded Linux
-  category: Systems / Embedded
+  category: Embedded platforms
   icon: devicon:linux
   accent: true
 - name: prplMesh
-  category: Systems / Embedded
+  category: Networking Stack
+  url: https://gitlab.com/prpl-foundation/prplmesh/prplMesh/-/wikis/Introduction
   icon: mdi:wifi
   accent: true
 - name: Yocto / BitBake
-  category: Systems / Embedded
+  category: Embedded platforms
   icon: mdi:hammer-wrench
   accent: false
 - name: Networking
-  category: Systems / Embedded
+  category: Networking & protocols
   icon: mdi:lan
   accent: false
 - name: Git / Gerrit
-  category: Dev Tools
+  category: Build, debug & test
   icon: devicon:git
   accent: false
 - name: Docker
-  category: Dev Tools
+  category: Build, debug & test
   icon: devicon:docker
   accent: false
 - name: CMake / Autotools
-  category: Dev Tools
+  category: Build, debug & test
   icon: devicon:cmake
   accent: false
 - name: GDB
-  category: Dev Tools
+  category: Build, debug & test
   icon: mdi:bug
   accent: false
 - name: GTest
-  category: Testing
+  category: Build, debug & test
   icon: mdi:test-tube
   accent: false
 - name: Valgrind
-  category: Testing
+  category: Build, debug & test
   icon: mdi:memory
   accent: false
 - name: TR-069 / TR-181
-  category: Protocols
+  category: Networking & protocols
   icon: mdi:protocol
   accent: true
 - name: RBUS / WebPA
-  category: Protocols
+  category: Networking & protocols
   icon: mdi:cloud-sync-outline
   accent: false
 - name: IEEE 802.11
-  category: Protocols
+  category: Networking & protocols
   icon: mdi:wifi
   accent: false
+- name: prplOS
+  category: Networking Stack
+  url: https://prplfoundation.org/prplos/
+  accent: true
+- name: OpenWrt
+  category: Networking Stack
+- name: hostapd
+  category: Networking Stack
+- name: Claude
+  category: AI & Harness
+- name: MCPs
+  category: AI & Harness
+- name: Skills
+  category: AI & Harness
+- name: Agentic Workflow
+  category: AI & Harness
+- name: Codex
+  category: AI & Harness
+- name: OpenCode
+  category: AI & Harness
+- name: Cursor
+  category: AI & Harness

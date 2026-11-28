@@ -59,7 +59,12 @@
 
   const fieldErrorMessage = (field) => {
     const value = field.value.trim();
-    if (!value) return "";
+    if (!value) {
+      if (field === nameField) return "Enter your name.";
+      if (field === emailField) return "Enter your email address.";
+      if (field === messageField) return "Enter a message.";
+      return "Complete this field.";
+    }
     if (field === nameField) return "Use 100 characters or fewer.";
     if (field === emailField) return "Enter an email like name@company.com.";
     if (field === messageField) return "Use 2,500 characters or fewer.";
@@ -202,7 +207,7 @@
           updateLimitUI();
         } else {
           submitBtn.disabled = false;
-          if (submitText) submitText.textContent = "Submit";
+          if (submitText) submitText.textContent = "Send message";
           updateLimitUI();
         }
         return;
@@ -215,7 +220,7 @@
 
     if (remaining() > 0) {
       submitBtn.disabled = false;
-      if (submitText) submitText.textContent = "Submit";
+      if (submitText) submitText.textContent = "Send message";
     }
   });
 })();

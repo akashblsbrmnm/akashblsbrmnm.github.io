@@ -5,33 +5,49 @@
     <div class="skills-block__head">
       <h2 id="skills-heading" class="skills-block__title">Technical Skills</h2>
     </div>
-    {{ $cats := slice }}
-    {{ range $skills }}
-      {{ with .category }}
-        {{ if not (in $cats .) }}
-          {{ $cats = $cats | append . }}
-        {{ end }}
-      {{ end }}
-    {{ end }}
+    <div class="skills-stage">
     <div class="skills">
-      {{ range $cats }}
-        {{ $cat := . }}
+      <svg class="skills__orbits" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none"><ellipse cx="400" cy="500" rx="310" ry="410"/><ellipse cx="400" cy="500" rx="200" ry="470" transform="rotate(25 400 500)"/><path d="M190 140 590 300 190 470 590 620 190 790 590 940"/></g>
+        <g class="skills__stars"><circle cx="390" cy="70" r="2"/><circle cx="710" cy="180" r="2"/><circle cx="75" cy="350" r="2"/><circle cx="440" cy="450" r="3"/><circle cx="735" cy="760" r="2"/><circle cx="380" cy="880" r="2"/></g>
+      </svg>
+      {{ range $index, $group := hugo.Data.skill_groups }}
+        {{ $cat := $group.name }}
         {{ $items := where $skills "category" $cat }}
         {{ if gt (len $items) 0 }}
-          <div class="skill-group">
-            <div class="skill-group__head">
-              <h3 class="skill-group__title">{{ $cat }}</h3>
-            </div>
+          <div class="skill-group skill-group__summary">
+            <h3 class="skill-group__title">{{ $cat }}</h3>
             <ul class="skill-list">
-              {{ range $items }}
-              <li class="{{ if .accent }}is-accent{{ end }}">
-                <span>{{ .name }}</span>
+              {{ range $skillIndex, $skill := $items }}
+              {{ $tipID := printf "skill-level-%d-%d" $index $skillIndex }}
+              {{ $ratings := hugo.Data.skill_proficiency }}
+              {{ $rating := index $ratings.skills .name | default (index $ratings.categories $cat) | default $ratings.default }}
+              {{ $level := "Good" }}
+              {{ if ge $rating 5 }}{{ $level = "Advanced" }}{{ else if ge $rating 4 }}{{ $level = "Excellent" }}{{ end }}
+              <li class="skill-list__item"{{ if not .url }} tabindex="0" aria-describedby="{{ $tipID }}"{{ end }}>
+                {{ if .url }}<a href="{{ .url }}" rel="noopener" aria-describedby="{{ $tipID }}">{{ .name }}</a>{{ else }}<span>{{ .name }}</span>{{ end }}
+                <span class="skill-proficiency" id="{{ $tipID }}" role="tooltip">
+                  <span class="skill-proficiency__name">{{ .name }}</span>
+                  <span class="skill-rating" aria-hidden="true">
+                    {{ range $star := seq 1 5 }}
+                      {{ $fill := mul (math.Min 1 (math.Max 0 (sub $rating (sub $star 1)))) 24 }}
+                      {{ $clipID := printf "%s-star-%d" $tipID $star }}
+                      <svg viewBox="0 0 24 24" class="skill-rating__star">
+                        <defs><clipPath id="{{ $clipID }}"><rect width="{{ $fill }}" height="24"/></clipPath></defs>
+                        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" fill="currentColor" clip-path="url(#{{ $clipID }})"/>
+                      </svg>
+                    {{ end }}
+                  </span>
+                  <strong>{{ $rating }}/5 · {{ $level }}</strong>
+                </span>
               </li>
               {{ end }}
             </ul>
           </div>
         {{ end }}
       {{ end }}
+    </div>
     </div>
   </div>
 </section>

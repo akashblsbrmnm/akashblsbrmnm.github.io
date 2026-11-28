@@ -1,0 +1,14 @@
+- name: Languages
+  evidence: "C/C++ development for RDK-B middleware and prplMesh on Linux."
+- name: Embedded platforms
+  evidence: "Production broadband gateway firmware, prplOS integration, and Yocto layers and BitBake recipes."
+  link: "#projects"
+  linkLabel: Explore gateway projects
+- name: Networking & protocols
+  evidence: "Wi-Fi stack integration, DPP onboarding, and device-to-cloud communication through WebPA and parodus2ccsp."
+- name: Build, debug & test
+  evidence: "GTest unit tests for CCSP components, GDB and Valgrind debugging, and Docker-based build and CI automation."
+- name: Networking Stack
+  evidence: "prplOS, prplMesh, OpenWrt, RDK-B, and hostapd. Follow the linked platforms to their documentation."
+- name: AI & Harness
+  evidence: "AI coding assistants, MCPs, Skills, and agentic workflows."

@@ -27,24 +27,29 @@
 
     document.body.classList.add("nav-open");
     btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Close menu");
     drawer.removeAttribute("hidden");
     overlay.removeAttribute("hidden");
     (focusables()[0] || drawer).focus();
   };
 
-  const close = () => {
+  const close = (restoreFocus = true) => {
     document.body.classList.remove("nav-open");
     document.body.style.removeProperty("--nav-lock-height");
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Open menu");
     drawer.setAttribute("hidden", "");
     overlay.setAttribute("hidden", "");
-    btn.focus();
+    if (restoreFocus) btn.focus();
   };
 
   btn.addEventListener("click", () =>
     btn.getAttribute("aria-expanded") === "true" ? close() : open()
   );
-  overlay.addEventListener("click", close);
+  overlay.addEventListener("click", () => close());
+  drawer.addEventListener("click", (event) => {
+    if (event.target.closest("a")) close(false);
+  });
 
   window.addEventListener("resize", () => {
     if (btn.getAttribute("aria-expanded") === "true") {

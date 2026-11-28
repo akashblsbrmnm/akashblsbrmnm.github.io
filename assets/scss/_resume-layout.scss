@@ -266,7 +266,7 @@
     flex-grow 0.42s var(--ease),
     flex-basis 0.42s var(--ease),
     padding 0.42s var(--ease),
-    background var(--dur) var(--ease),
+    background-size 380ms var(--ease), background-color var(--dur) var(--ease),
     color var(--dur) var(--ease),
     filter var(--dur) var(--ease);
 }
@@ -283,7 +283,7 @@
     flex-grow 0.42s var(--ease),
     flex-basis 0.42s var(--ease),
     padding 0.42s var(--ease),
-    background var(--dur) var(--ease),
+    background-size 380ms var(--ease), background-color var(--dur) var(--ease),
     color var(--dur) var(--ease),
     filter var(--dur) var(--ease);
 }
@@ -343,7 +343,7 @@
   .profile__mail,
   .profile__cv-label,
   .profile__mail-label {
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+    transition: background-size 380ms var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
 }
 
@@ -607,12 +607,13 @@
     padding-top: 0;
     gap: 0;
     border: 1px solid var(--nav-glass-border);
+    border-radius: 0.4rem;
     background: var(--nav-glass);
-    backdrop-filter: blur(16px) saturate(1.7);
-    -webkit-backdrop-filter: blur(16px) saturate(1.7);
-    box-shadow:
-      0 14px 34px -18px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.13), transparent 55%),
+      color-mix(in srgb, var(--nav-glass) 72%, transparent);
+    backdrop-filter: blur(20px) saturate(1.45);
+    -webkit-backdrop-filter: blur(20px) saturate(1.45);
+    box-shadow: none;
     transform: translateZ(0) scale(1);
     transform-origin: center bottom;
     transition:
@@ -641,7 +642,7 @@
     min-height: var(--profile-action-sq);
     padding: 0.55rem 0.4rem;
     font-size: 0.8125rem;
-    background: transparent;
+    background-color: transparent;
   }
 
   .profile__cv,
@@ -650,7 +651,7 @@
     min-height: var(--profile-action-sq);
     padding: 0.55rem 0.4rem;
     font-size: 0.8125rem;
-    transition: background var(--dur) var(--ease), color var(--dur) var(--ease), filter var(--dur) var(--ease);
+    transition: background-size 380ms var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease), filter var(--dur) var(--ease);
   }
 
   .profile__action-label--full {
@@ -688,6 +689,11 @@
     pointer-events: none;
   }
 
+  /* Optical sizing accounts for the different padding inside each SVG. */
+  .profile__action .icon--file-earmark-text { font-size: 1.06rem; }
+  .profile__action .icon--envelope { font-size: 1.27rem; }
+  .profile__action .icon--linkedin-outline { font-size: 1.14rem; }
+
   .profile__dock.is-compact .profile__actions {
     max-width: 13.25rem;
     transform: translateZ(0) scale(0.94);
@@ -718,7 +724,7 @@
     .profile__action .icon,
     .profile__cv-label,
     .profile__mail-label {
-      transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+      transition: background-size 380ms var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
     }
 
     .profile__dock.is-compact .profile__actions {

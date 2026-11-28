@@ -1,0 +1,14 @@
+# Unspecified skills retain an editable preview default of four stars.
+default: 4
+skills:
+  C: 4.5
+  C++: 4
+  Python: 3
+  Shell: 5
+  RDK-B: 4
+  prplOS: 4
+  prplMesh: 4
+categories:
+  Build, debug & test: 4
+  AI & Harness: 5
+  Networking & protocols: 4

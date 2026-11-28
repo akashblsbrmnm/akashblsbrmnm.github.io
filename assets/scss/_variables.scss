@@ -76,6 +76,7 @@
   --read: 68ch;
   --nav-h: 60px;
   --nav-glass: rgba(244, 243, 238, 0.72);
+  --dock-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(218, 226, 244, 0.2) 45%, rgba(240, 213, 191, 0.2));
   --nav-glass-solid: rgba(244, 243, 238, 0.94);
   --nav-glass-border: rgba(212, 210, 200, 0.55);
   --nav-glass-blur: 14px;
@@ -127,6 +128,7 @@
   --ink-label: #e8a57a;
 
   --nav-glass: rgba(20, 20, 19, 0.72);
+  --dock-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.13), transparent 55%);
   --nav-glass-solid: rgba(20, 20, 19, 0.94);
   --nav-glass-border: rgba(58, 57, 52, 0.7);
 

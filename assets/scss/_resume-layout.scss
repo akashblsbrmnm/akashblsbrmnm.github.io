@@ -266,7 +266,7 @@
     flex-grow 0.42s var(--ease),
     flex-basis 0.42s var(--ease),
     padding 0.42s var(--ease),
-    background-size 380ms var(--ease), background-color var(--dur) var(--ease),
+    background-color 300ms ease,
     color var(--dur) var(--ease),
     filter var(--dur) var(--ease);
 }
@@ -283,7 +283,7 @@
     flex-grow 0.42s var(--ease),
     flex-basis 0.42s var(--ease),
     padding 0.42s var(--ease),
-    background-size 380ms var(--ease), background-color var(--dur) var(--ease),
+    background-color 300ms ease,
     color var(--dur) var(--ease),
     filter var(--dur) var(--ease);
 }
@@ -343,7 +343,7 @@
   .profile__mail,
   .profile__cv-label,
   .profile__mail-label {
-    transition: background-size 380ms var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    transition: background-color 300ms ease, color var(--dur) var(--ease);
   }
 }
 
@@ -607,9 +607,9 @@
     padding-top: 0;
     gap: 0;
     border: 1px solid var(--nav-glass-border);
-    border-radius: 0.4rem;
+    border-radius: 0;
     background: var(--nav-glass);
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.13), transparent 55%),
+    background: var(--dock-sheen),
       color-mix(in srgb, var(--nav-glass) 72%, transparent);
     backdrop-filter: blur(20px) saturate(1.45);
     -webkit-backdrop-filter: blur(20px) saturate(1.45);
@@ -651,7 +651,7 @@
     min-height: var(--profile-action-sq);
     padding: 0.55rem 0.4rem;
     font-size: 0.8125rem;
-    transition: background-size 380ms var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease), filter var(--dur) var(--ease);
+    transition: background-color 300ms ease, color var(--dur) var(--ease), filter var(--dur) var(--ease);
   }
 
   .profile__action-label--full {
@@ -724,7 +724,7 @@
     .profile__action .icon,
     .profile__cv-label,
     .profile__mail-label {
-      transition: background-size 380ms var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      transition: background-color 300ms ease, color var(--dur) var(--ease);
     }
 
     .profile__dock.is-compact .profile__actions {

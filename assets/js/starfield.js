@@ -7,38 +7,62 @@
     try { sessionStorage.setItem(MODE_KEY, active ? "on" : "off"); } catch { /* storage may be unavailable */ }
   };
   let canvas, ctx, frame = 0, stars = [], width = 0, height = 0;
+  let progressBar;
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const distance = document.documentElement.scrollHeight - innerHeight;
+    const progress = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 1;
+    progressBar.style.transform = `scaleX(${progress})`;
+  };
+  progressBar = document.createElement("div");
+  progressBar.className = "page-progress";
+  progressBar.setAttribute("aria-hidden", "true");
+  document.body.append(progressBar);
+  updateProgress();
   let pointer = { x: 0, y: 0, active: false };
   let travel = 0;
+  let idleTravel = 0;
+  let lastFrameTime = null;
+  const starColors = [
+    "232,238,255", "232,238,255", "255,247,229", "255,247,229",
+    "170,205,255", "255,210,153", "237,186,214", "200,185,255",
+  ];
   const resize = () => {
     if (!canvas) return;
     width = innerWidth; height = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = width * dpr; canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    updateProgress();
     stars = Array.from({ length: Math.min(380, Math.max(100, Math.round(width * height / 3200))) }, () => ({
       x: Math.random() * width, y: Math.random() * height,
       radius: 0.6 + Math.random() * 1.4, phase: Math.random() * Math.PI * 2,
       depth: 0.3 + Math.random() * 0.7,
+      color: starColors[Math.floor(Math.random() * starColors.length)],
     }));
   };
   const draw = (time = 0) => {
     frame = 0;
     if (!canvas || document.hidden) return;
+    const elapsed = lastFrameTime === null ? 0 : Math.max(0, Math.min(50, time - lastFrameTime));
+    lastFrameTime = time;
+    if (!reduced.matches) idleTravel += elapsed / 100000;
     ctx.clearRect(0, 0, width, height);
-    const dark = document.documentElement.dataset.theme === "dark";
-    const rgb = dark ? "208,220,255" : "72,91,143";
     const targetTravel = scrollY / Math.max(1, document.documentElement.scrollHeight - height) * 4;
     const velocity = (targetTravel - travel) * 0.12;
     travel += velocity;
     for (const star of stars) {
+      const rgb = star.color;
       const motion = reduced.matches ? 0 : 1;
       // Scroll advances the camera through repeating depth layers, in either direction.
-      const depth = motion ? 1 - ((star.depth + travel) % 1) : star.depth;
+      const depth = motion ? 1 - ((star.depth + travel + idleTravel) % 1) : star.depth;
       const scale = 0.35 / (depth + 0.15);
       const fade = Math.min(1, depth * 8, (1 - depth) * 8);
       const x = width / 2 + (star.x - width / 2) * scale
+        + Math.sin(time / 9000 + star.phase) * 7 * star.depth * motion
         + (pointer.active ? (pointer.x - width / 2) * star.depth * 0.018 * motion : 0);
-      const y = height / 2 + (star.y - height / 2) * scale;
+      const y = height / 2 + (star.y - height / 2) * scale
+        + Math.cos(time / 11000 + star.phase) * 5 * star.depth * motion;
       const nearby = pointer.active && Math.hypot(pointer.x - x, pointer.y - y) < 110;
       const alpha = 0.25 + (Math.sin(time / 1800 * motion + star.phase) + 1) * 0.18;
       const opacity = (nearby ? 0.9 : alpha) * (motion ? fade : 1);
@@ -72,7 +96,7 @@
     }
     if (!reduced.matches) frame = requestAnimationFrame(draw);
   };
-  const restart = () => { cancelAnimationFrame(frame); frame = 0; draw(performance.now()); };
+  const restart = () => { cancelAnimationFrame(frame); frame = 0; lastFrameTime = null; draw(performance.now()); };
   const setActive = (active) => {
     if (active === !!canvas) return;
     if (!active) {
@@ -86,7 +110,8 @@
       if (!ctx) { canvas.remove(); canvas = null; return; }
       document.dispatchEvent(new CustomEvent("star-mode-change", { detail: { active: true } }));
       travel = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 4;
-      resize(); draw();
+      idleTravel = 0; lastFrameTime = null;
+      resize(); draw(performance.now());
     }
     buttons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(!!canvas));
@@ -94,13 +119,73 @@
     });
     remember(!!canvas);
   };
-  buttons.forEach((button) => button.addEventListener("click", () => setActive(!canvas)));
+  let entering = false;
+  buttons.forEach((button) => button.addEventListener("click", async () => {
+    if (entering) return;
+    if (canvas) { setActive(false); return; }
+    entering = true;
+    const popup = document.createElement("dialog");
+    popup.className = "space-discovery";
+    popup.setAttribute("aria-labelledby", "space-discovery-heading");
+    const message = document.createElement("strong");
+    message.textContent = "You found an Easter Egg";
+    message.id = "space-discovery-heading";
+    const caption = document.createElement("span");
+    caption.textContent = "Drag the control to enter outer space.";
+    const loading = document.createElement("input");
+    loading.className = "space-discovery__progress";
+    loading.type = "range";
+    loading.min = "0"; loading.max = "100"; loading.value = "0";
+    loading.setAttribute("aria-label", "Slide right to enter outer space");
+    const panel = document.createElement("div");
+    panel.className = "space-discovery__panel";
+    const footer = document.createElement("span");
+    footer.className = "space-discovery__footer";
+    footer.textContent = "Slide right, or press End on your keyboard.";
+    const cancel = document.createElement("button");
+    cancel.className = "space-discovery__cancel";
+    cancel.type = "button";
+    cancel.textContent = "Return to portfolio";
+    const decision = new Promise((resolve) => {
+      loading.addEventListener("input", () => {
+        loading.style.setProperty("--slide-progress", `${loading.value}%`);
+        if (Number(loading.value) === 100) resolve(true);
+      });
+      cancel.addEventListener("click", () => resolve(false));
+      popup.addEventListener("cancel", (event) => { event.preventDefault(); resolve(false); });
+    });
+    panel.append(message, caption, loading, footer, cancel);
+    popup.append(panel);
+    document.body.append(popup);
+    popup.showModal();
+    loading.focus();
+    try {
+      // Paint the cover before changing the page's typography and colors.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      setActive(true);
+      const fontsReady = Promise.allSettled([
+        document.fonts.load('400 16px "Geist Mono"'),
+        document.fonts.load('700 16px "Geist Mono"'),
+      ]);
+      if (await decision) await fontsReady;
+      else setActive(false);
+    } finally {
+      popup.classList.add("is-leaving");
+      setTimeout(() => {
+        popup.close(); popup.remove();
+        button.focus();
+        entering = false;
+      }, reduced.matches ? 0 : 300);
+    }
+  }));
   try { if (sessionStorage.getItem(MODE_KEY) === "on") setActive(true); } catch { /* use default off */ }
   window.addEventListener("pointermove", (event) => {
     pointer = { x: event.clientX, y: event.clientY, active: event.pointerType === "mouse" };
   }, { passive: true });
   document.addEventListener("pointerleave", () => { pointer.active = false; });
-  window.addEventListener("resize", () => { resize(); restart(); });
+  window.addEventListener("resize", () => { resize(); updateProgress(); restart(); });
+  window.addEventListener("load", updateProgress);
+  window.addEventListener("scroll", updateProgress, { passive: true });
   document.addEventListener("visibilitychange", restart);
   window.addEventListener("pageshow", restart);
   reduced.addEventListener("change", restart);

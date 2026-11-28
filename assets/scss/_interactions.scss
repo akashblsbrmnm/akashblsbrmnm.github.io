@@ -29,18 +29,14 @@
 
 @mixin accent-hover-pill {
   @include interactive-pill;
-  background-image: linear-gradient(var(--accent-fill), var(--accent-fill));
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 0% 100%;
   transition:
-    background-size 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease,
     color 280ms ease,
     border-color 280ms ease;
 
   &:hover,
   &:focus-visible {
-    background-size: 100% 100%;
+    background-color: var(--accent-fill);
     color: var(--text-invert);
     border-color: var(--accent-fill);
     animation: none;

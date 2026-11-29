@@ -123,38 +123,65 @@
   buttons.forEach((button) => button.addEventListener("click", async () => {
     if (entering) return;
     if (canvas) { setActive(false); return; }
+    document.dispatchEvent(new Event("space-audio-unlock"));
     entering = true;
     const popup = document.createElement("dialog");
     popup.className = "space-discovery";
     popup.setAttribute("aria-labelledby", "space-discovery-heading");
+    const sticker = document.createElement("img");
+    sticker.className = "space-discovery__sticker";
+    sticker.src = "/images/space-smiley.svg";
+    sticker.alt = "";
+    sticker.width = 88;
+    sticker.height = 88;
     const message = document.createElement("strong");
-    message.textContent = "You found an Easter Egg";
+    message.textContent = "Oh hey, space explorer!";
     message.id = "space-discovery-heading";
     const caption = document.createElement("span");
-    caption.textContent = "Drag the control to enter outer space.";
+    caption.textContent = "You found my little corner of the cosmos. Drag your ship and let’s go stargazing!";
     const loading = document.createElement("input");
     loading.className = "space-discovery__progress";
     loading.type = "range";
     loading.min = "0"; loading.max = "100"; loading.value = "0";
     loading.setAttribute("aria-label", "Slide right to enter outer space");
+    const launch = document.createElement("div");
+    launch.className = "space-launch";
+    const ship = document.createElement("span");
+    ship.className = "space-launch__ship";
+    ship.setAttribute("aria-hidden", "true");
+    const destination = document.createElement("span");
+    destination.className = "space-launch__destination";
+    destination.setAttribute("aria-hidden", "true");
+    launch.append(destination, ship, loading);
     const panel = document.createElement("div");
     panel.className = "space-discovery__panel";
     const footer = document.createElement("span");
     footer.className = "space-discovery__footer";
-    footer.textContent = "Slide right, or press End on your keyboard.";
+    footer.textContent = "Drag the ship to launch. Keyboard: arrows or End.";
+    const launchStatus = document.createElement("span");
+    launchStatus.className = "space-launch__status";
+    launchStatus.textContent = "Ready for liftoff";
     const cancel = document.createElement("button");
     cancel.className = "space-discovery__cancel";
     cancel.type = "button";
     cancel.textContent = "Return to portfolio";
     const decision = new Promise((resolve) => {
       loading.addEventListener("input", () => {
-        loading.style.setProperty("--slide-progress", `${loading.value}%`);
-        if (Number(loading.value) === 100) resolve(true);
+        const value = Number(loading.value);
+        launch.style.setProperty("--launch-position", value / 100);
+        const status = value === 100 ? "Liftoff!" : value > 65 ? "Destination in sight…" : value > 10 ? "Engines warming up…" : "Ready for liftoff";
+        launchStatus.textContent = status;
+        loading.setAttribute("aria-valuetext", `${value}% — ${status}`);
+        if (value === 100) {
+          document.dispatchEvent(new Event("space-audio-launch"));
+          launch.classList.add("is-launched");
+          resolve(true);
+        }
       });
       cancel.addEventListener("click", () => resolve(false));
       popup.addEventListener("cancel", (event) => { event.preventDefault(); resolve(false); });
     });
-    panel.append(message, caption, loading, footer, cancel);
+    panel.append(sticker, message, caption, launch, launchStatus, footer, cancel);
     popup.append(panel);
     document.body.append(popup);
     popup.showModal();

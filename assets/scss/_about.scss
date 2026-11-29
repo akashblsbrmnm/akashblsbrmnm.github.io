@@ -40,6 +40,16 @@
   color: var(--text-2);
 }
 
+.about__copy p a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--accent-text);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+.about__copy p a:hover { color: var(--accent-text); }
+
 .about__actions {
   display: flex;
   flex-wrap: wrap;

@@ -33,6 +33,10 @@
     {{ $starsJs := . | minify | fingerprint }}
     <script src="{{ $starsJs.RelPermalink }}" defer integrity="{{ $starsJs.Data.Integrity }}" crossorigin="anonymous"></script>
   {{ end }}
+  {{ with resources.Get "js/space-audio.js" }}
+    {{ $audioJs := . | minify | fingerprint }}
+    <script src="{{ $audioJs.RelPermalink }}" defer integrity="{{ $audioJs.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ end }}
   {{ with resources.Get "js/nav.js" }}
     {{ $js := . | minify | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>

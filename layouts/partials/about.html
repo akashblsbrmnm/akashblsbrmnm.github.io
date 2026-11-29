@@ -6,7 +6,7 @@
       <h2 id="about-heading" class="about__heading">Background</h2>
       <div class="about__copy">
         {{ range $s.about }}
-        <p>{{ . }}</p>
+        <p>{{ . | markdownify }}</p>
         {{ end }}
         <div class="about__actions">
           {{ with $s.email }}
